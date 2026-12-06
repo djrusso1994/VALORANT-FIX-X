@@ -1,0 +1,63 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F1722"/>
+      <stop offset="1" stop-color="#1A2432"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="122" y1="76" x2="316" y2="276" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF6673"/>
+      <stop offset="1" stop-color="#FF4655"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="180" x2="1280" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4655" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#FF4655" stop-opacity="0.85"/>
+      <stop offset="0.82" stop-color="#FF4655" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FF4655" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="1277" height="357" rx="26.5" stroke="#2C394B" stroke-width="3"/>
+
+  <circle cx="1130" cy="74" r="122" fill="#233246" opacity="0.35"/>
+  <circle cx="1188" cy="310" r="168" fill="#101923" opacity="0.55"/>
+  <circle cx="120" cy="44" r="150" fill="#24344A" opacity="0.18"/>
+
+  <path d="M48 262C148 213 212 221 316 280" stroke="#263446" stroke-width="2" opacity="0.65"/>
+  <path d="M50 290C180 232 274 240 388 314" stroke="#263446" stroke-width="2" opacity="0.42"/>
+  <path d="M444 180H1228" stroke="url(#line)" stroke-width="2"/>
+
+  <g transform="translate(72 70)">
+    <rect x="0" y="0" width="264" height="220" rx="34" fill="#131C28" stroke="#314155" stroke-width="3"/>
+    <path d="M132 26L224 60V126L209 171L179 202L132 230L85 202L55 171L40 126V60L132 26Z" fill="url(#accent)"/>
+    <path d="M132 41L210 70V125L197 160L172 188L132 209L92 188L67 160L54 125V70L132 41Z" fill="#1A2431"/>
+    <path d="M77 79H105L133 108L160 79H188L147 124L188 168H160L133 141L105 168H77L119 124L77 79Z" fill="#FF6C78"/>
+    <path d="M133 108L160 79H188L147 124L133 141L105 168H77L119 124L133 108Z" fill="#F6F8FB"/>
+    <rect x="26" y="182" width="212" height="12" rx="6" fill="#253447"/>
+    <rect x="26" y="182" width="124" height="12" rx="6" fill="#FF4655" filter="url(#glow)"/>
+  </g>
+
+  <g transform="translate(394 86)">
+    <text x="0" y="30" fill="#FF7782" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="5">DJ RUSSO • PORTABLE REPAIR UTILITY</text>
+    <text x="0" y="112" fill="#F7FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="2">VALORANT FIX X</text>
+    <text x="0" y="152" fill="#9BAAC0" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="500">Free &amp; Open Source • Windows 10/11 x64 • EN / IT</text>
+
+    <g transform="translate(0 184)">
+      <rect x="0" y="0" width="150" height="42" rx="21" fill="#FF4655"/>
+      <text x="75" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">SMART REPAIR</text>
+
+      <rect x="164" y="0" width="154" height="42" rx="21" fill="#1E2A3A" stroke="#334255" stroke-width="2"/>
+      <text x="241" y="27" text-anchor="middle" fill="#DDE6F0" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">BACKUP &amp; RESTORE</text>
+
+      <rect x="332" y="0" width="142" height="42" rx="21" fill="#1E2A3A" stroke="#334255" stroke-width="2"/>
+      <text x="403" y="27" text-anchor="middle" fill="#DDE6F0" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">DIAGNOSTICS</text>
+    </g>
+  </g>
+</svg>
