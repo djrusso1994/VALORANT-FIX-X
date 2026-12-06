@@ -1,0 +1,43 @@
+name: Build Windows portable
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - main.go
+      - go.mod
+      - repair.ps1
+      - ui.xaml
+      - icon_windows_amd64.syso
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Validate PowerShell syntax
+        shell: powershell
+        run: |
+          $tokens=$null; $errors=$null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'repair.ps1'),[ref]$tokens,[ref]$errors)
+          if($errors.Count){$errors | Format-List; exit 1}
+          [xml](Get-Content ui.xaml -Raw) | Out-Null
+      - name: Build and hash
+        shell: powershell
+        run: |
+          $env:GOOS='windows'; $env:GOARCH='amd64'; $env:CGO_ENABLED='0'
+          go build -trimpath -ldflags '-s -w -H windowsgui' -o VALORANT_FIX_X_v1.0.1.exe .
+          if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+          $hash=(Get-FileHash VALORANT_FIX_X_v1.0.1.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  VALORANT_FIX_X_v1.0.1.exe" | Set-Content SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Valorant-Fix-X-Windows-x64
+          path: |
+            VALORANT_FIX_X_v1.0.1.exe
+            SHA256SUMS.txt
