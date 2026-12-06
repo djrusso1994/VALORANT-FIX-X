@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Publish verified files and expand source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,18 +32,22 @@ jobs:
             exit 0
           fi
           printf '%s  %s\n' c6e4a5fb02cf2e05851bc3faccaa45bc2f72e1240a2446e74cfaf61284df5404 "$exe" | sha256sum -c
-          printf '%s  %s\n' 965fecd06bac30d95396c83649c5fb9c744c10f91d76eb86d993e8868da25422 "$zip" | sha256sum -c
+          printf '%s  %s\n' e3abb9f64e0cb97fe7da9451642523de73a44f97e48486c697a9d3d374121f56 "$zip" | sha256sum -c
           tmp=$(mktemp -d)
           cp "$exe" "$zip" "$tmp/"
           printf '%s  %s\n' c6e4a5fb02cf2e05851bc3faccaa45bc2f72e1240a2446e74cfaf61284df5404 "$exe" > "$tmp/SHA256SUMS.txt"
           unzip -q "$zip" -d "$tmp/source"
+          rm -rf "$tmp/source/.github"
           cp -a "$tmp/source/." ./
-          # Do not write workflow files with the Actions token.
-          rm -f .github/workflows/build.yml
-          git rm -- "$exe" "$zip"
           git add -- .gitignore README.md LICENSE CHANGELOG.md main.go go.mod repair.ps1 ui.xaml icon_windows_amd64.syso assets tools
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Import verified v1.0.1 source"
-          git push origin HEAD:main
+          if ! git diff --cached --quiet; then
+            git commit -m "Import verified v1.0.1 source"
+            git push origin HEAD:main
+          fi
+          if gh release view v1.0.1 >/dev/null 2>&1; then
+            echo "Release already exists; no assets overwritten."
+            exit 0
+          fi
           gh release create v1.0.1 "$tmp/$exe" "$tmp/$zip" "$tmp/SHA256SUMS.txt" --target "$(git rev-parse HEAD)" --title "VALORANT FIX X v1.0.1" --notes "Corrected launcher verified to open on Windows. The original registry repair resolved the issue on one PC. EN/IT, original icon, backups, diagnostics, and guided restart. Independent, unsigned utility."
