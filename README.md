@@ -1,13 +1,13 @@
 <div align="center">
-  <img src="assets/icon.png" width="112" alt="VALORANT FIX X icon">
+  <img src="assets/banner.svg" width="100%" alt="DJ RUSSO — VALORANT FIX X | Portable Repair Utility">
 
-# DJ RUSSO | VALORANT FIX X
-
-![Version](https://img.shields.io/badge/version-1.0.1-ff4655?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-10%2F11%20x64-253140?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-253140?style=flat-square) ![Languages](https://img.shields.io/badge/languages-EN%20%2F%20IT-ff4655?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.0.1-ff4655?style=for-the-badge) ![Windows](https://img.shields.io/badge/Windows-10%2F11%20x64-253140?style=for-the-badge) ![License](https://img.shields.io/badge/license-MIT-253140?style=for-the-badge) ![Languages](https://img.shields.io/badge/languages-EN%20%2F%20IT-ff4655?style=for-the-badge)
 
 **Free portable repair utility / Strumento di riparazione portable gratuito**
 
-[Download / Scarica](../../releases/latest) · [English](#english) · [Italiano](#italiano)
+[![Download / Scarica](https://img.shields.io/badge/DOWNLOAD-Latest%20Release-ff4655?style=for-the-badge&logo=github&logoColor=white)](https://github.com/djrusso1994/VALORANT-FIX-X/releases/latest)
+
+[Releases](https://github.com/djrusso1994/VALORANT-FIX-X/releases) · [English](#english) · [Italiano](#italiano)
 
 </div>
 
